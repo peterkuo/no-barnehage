@@ -1,0 +1,1302 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "no-barnehage",
+  "cases": [
+    {
+      "id": "zone14-default-1child-850k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s1-Makspris"
+      ],
+      "derivation": [
+        "Zone 1-4 makspris 1,200 NOK/mo; 850k >= 692,465 & 6% cap 4,636 > 1,200; tuition 1,200 + meal 350 = 1,550 NOK/mo (17,050 NOK/yr over 11 months)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "850000",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "350"
+      },
+      "expected": {
+        "zoneMaksprisMonthlyNok": "1200",
+        "incomeCapBinding": false,
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "1200",
+        "child2TuitionMonthlyNok": "0",
+        "tuitionMonthlyNok": "1200",
+        "mealMonthlyNok": "350",
+        "totalMonthlyNok": "1550",
+        "tuitionAnnualNok": "13200",
+        "mealAnnualNok": "3850",
+        "totalAnnualNok": "17050",
+        "totalSavingsAnnualNok": "0"
+      }
+    },
+    {
+      "id": "zone56-2children-750k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s1-s3a-Zone56"
+      ],
+      "derivation": [
+        "Zone 5-6 makspris 700 NOK/mo; Child 1 = 700, Child 2 (70%) = 490; tuition 1,190 + meal 600 = 1,790 NOK/mo (19,690 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_5_6",
+        "householdIncomeNok": "750000",
+        "childCount": "2",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "300"
+      },
+      "expected": {
+        "zoneMaksprisMonthlyNok": "700",
+        "child1TuitionMonthlyNok": "700",
+        "child2TuitionMonthlyNok": "490",
+        "tuitionMonthlyNok": "1190",
+        "mealMonthlyNok": "600",
+        "totalMonthlyNok": "1790",
+        "tuitionAnnualNok": "13090",
+        "mealAnnualNok": "6600",
+        "totalAnnualNok": "19690",
+        "totalSavingsAnnualNok": "2310"
+      }
+    },
+    {
+      "id": "zone14-3children-free3rd-900k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3a-Free3rd"
+      ],
+      "derivation": [
+        "Child 1 = 1,200, Child 2 = 840 (30% off), Child 3 = 0 (100% free tuition); meal 400*3 = 1,200; total 3,240 NOK/mo (35,640 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "900000",
+        "childCount": "3",
+        "child1BirthYear": "2021",
+        "child2BirthYear": "2023",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "400"
+      },
+      "expected": {
+        "hasThirdPlusChild": true,
+        "child1TuitionMonthlyNok": "1200",
+        "child2TuitionMonthlyNok": "840",
+        "tuitionMonthlyNok": "2040",
+        "mealMonthlyNok": "1200",
+        "totalMonthlyNok": "3240",
+        "tuitionAnnualNok": "22440",
+        "mealAnnualNok": "13200",
+        "totalAnnualNok": "35640",
+        "totalSavingsAnnualNok": "17160"
+      }
+    },
+    {
+      "id": "zone14-5children-345free-900k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3a-Free3rdPlus"
+      ],
+      "derivation": [
+        "5 children: Child 1 = 1,200, Child 2 = 840, Child 3-5 = 0; meal 300*5 = 1,500; total 3,540 NOK/mo (38,940 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "900000",
+        "childCount": "5",
+        "child1BirthYear": "2021",
+        "child2BirthYear": "2023",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "300"
+      },
+      "expected": {
+        "hasThirdPlusChild": true,
+        "tuitionMonthlyNok": "2040",
+        "mealMonthlyNok": "1500",
+        "totalMonthlyNok": "3540",
+        "totalAnnualNok": "38940"
+      }
+    },
+    {
+      "id": "low-income-180k-6pct-and-kjernetid-41h",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-s3c"
+      ],
+      "derivation": [
+        "6% cap = 180,000*3/550 = 981.818 NOK/mo; kjernetid 21/41 => 502.882 -> 503 NOK/mo + 350 meal = 853 NOK/mo (9,383 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "180000",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "350"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "503",
+        "tuitionMonthlyNok": "503",
+        "mealMonthlyNok": "350",
+        "totalMonthlyNok": "853",
+        "tuitionAnnualNok": "5533",
+        "totalAnnualNok": "9383"
+      }
+    },
+    {
+      "id": "low-income-180k-2children-6pct-sibling-order",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3a-s3b-Order"
+      ],
+      "derivation": [
+        "Two 2025-born children (not kjernetid eligible), 180k income: 6% cap applied BEFORE sibling discount -> Child 1 = round(981.818) = 982, Child 2 = round(981.818*0.7) = 687; total 1,669 NOK/mo (18,359 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "180000",
+        "childCount": "2",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1QualifiesKjernetid": false,
+        "child2QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "982",
+        "child2TuitionMonthlyNok": "687",
+        "tuitionMonthlyNok": "1669",
+        "totalAnnualNok": "18359"
+      }
+    },
+    {
+      "id": "low-income-180k-2children-mixed-kjernetid-and-6pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3a-s3b-s3c"
+      ],
+      "derivation": [
+        "Child 1 (2023, kjernetid+6%) = 503; Child 2 (2025, 6%+30% sibling) = 687; tuition 1,190 + meal 700 = 1,890 NOK/mo (20,790 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "180000",
+        "childCount": "2",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "350"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child2QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "503",
+        "child2TuitionMonthlyNok": "687",
+        "tuitionMonthlyNok": "1190",
+        "totalMonthlyNok": "1890",
+        "totalAnnualNok": "20790"
+      }
+    },
+    {
+      "id": "tiltakssonen-2children-free-plus-meal",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "Statsbudsjettet-2026-Tiltakssonen"
+      ],
+      "derivation": [
+        "Tiltakssonen Finnmark/Nord-Troms: 0 NOK tuition regardless of 950k income; meal 350*2 = 700 NOK/mo (7,700 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "tiltakssonen",
+        "householdIncomeNok": "950000",
+        "childCount": "2",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2024",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "350"
+      },
+      "expected": {
+        "zoneMaksprisMonthlyNok": "0",
+        "incomeCapBinding": false,
+        "tuitionMonthlyNok": "0",
+        "mealMonthlyNok": "700",
+        "totalMonthlyNok": "700",
+        "totalAnnualNok": "7700"
+      }
+    },
+    {
+      "id": "dec2024-child-on-2026-06-15-not-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p1",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3c-Cohort"
+      ],
+      "derivation": [
+        "Child born Dec 2024 on 2026-06-15 (2025/26 barnehageår, max birth year 2023): NOT yet cohort-eligible despite 500k < 669,050; pays 1,200 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "500000",
+        "childCount": "1",
+        "child1BirthYear": "2024",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidMaxBirthYear": "2023",
+        "child1CohortEligible": false,
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "1200",
+        "totalAnnualNok": "13200"
+      }
+    },
+    {
+      "id": "dec2024-child-on-2026-09-01-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3c-Cohort"
+      ],
+      "derivation": [
+        "Child born Dec 2024 on 2026-09-01 (2026/27 barnehageår, max birth year 2024): ELIGIBLE from Aug 1 despite chronological age 1; 1,200*21/41 = 614.634 -> 615 NOK/mo (6,765 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "500000",
+        "childCount": "1",
+        "child1BirthYear": "2024",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidMaxBirthYear": "2024",
+        "child1CohortEligible": true,
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "615",
+        "totalAnnualNok": "6765"
+      }
+    },
+    {
+      "id": "p1-kjernetid-exact-below-669049",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p1",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Udir-2025-2026-Kjernetid-669050"
+      ],
+      "derivation": [
+        "Income 669,049 < 669,050 in 2026-p1 -> eligible for gratis kjernetid -> 1,200*21/41 = 615 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "669049",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidLimitNok": "669050",
+        "incomeBelowKjernetid": true,
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "615",
+        "totalAnnualNok": "6765"
+      }
+    },
+    {
+      "id": "p1-kjernetid-exact-at-669050-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p1",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Udir-2025-2026-Kjernetid-669050"
+      ],
+      "derivation": [
+        "Income exactly 669,050 is NOT strictly below 669,050 -> ineligible -> 1,200 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "669050",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidLimitNok": "669050",
+        "incomeBelowKjernetid": false,
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "1200",
+        "totalAnnualNok": "13200"
+      }
+    },
+    {
+      "id": "p2-kjernetid-exact-below-692464",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "Udir-2026-2027-Kjernetid-692465"
+      ],
+      "derivation": [
+        "Income 692,464 < 692,465 in 2026-p2 -> eligible for gratis kjernetid -> 615 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "692464",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidLimitNok": "692465",
+        "incomeBelowKjernetid": true,
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "615",
+        "totalAnnualNok": "6765"
+      }
+    },
+    {
+      "id": "p2-kjernetid-exact-at-692465-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "Udir-2026-2027-Kjernetid-692465"
+      ],
+      "derivation": [
+        "Income exactly 692,465 is NOT strictly below 692,465 -> ineligible -> 1,200 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "692465",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "activeKjernetidLimitNok": "692465",
+        "incomeBelowKjernetid": false,
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "1200",
+        "totalAnnualNok": "13200"
+      }
+    },
+    {
+      "id": "dual-date-680k-p1-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p1",
+      "evaluationDate": "2026-07-31",
+      "sourceRefs": [
+        "Statsbudsjettet-2026-Aug1-Switch"
+      ],
+      "derivation": [
+        "On 2026-07-31, 680k >= 669,050 (ineligible); 20h part-time = 1,200*20/41 = 585.365 -> 585 NOK/mo (6,435 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "680000",
+        "childCount": "1",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "20",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "585",
+        "totalAnnualNok": "6435"
+      }
+    },
+    {
+      "id": "dual-date-680k-p2-eligible-20h-free",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-08-01",
+      "sourceRefs": [
+        "Statsbudsjettet-2026-Aug1-Switch"
+      ],
+      "derivation": [
+        "On 2026-08-01, 680k < 692,465 (eligible); 20h <= 20h free core time -> 0 NOK/mo (0 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "680000",
+        "childCount": "1",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "20",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "0",
+        "totalAnnualNok": "0"
+      }
+    },
+    {
+      "id": "parttime-30h-with-kjernetid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s2-s3c-ProRata"
+      ],
+      "derivation": [
+        "Unified linear pro-rata 30h + kjernetid: 1,200*(30/41)*(10/30) = 1,200*10/41 = 292.6829 -> 293 NOK/mo (3,223 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "500000",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "30",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "293",
+        "totalAnnualNok": "3223"
+      }
+    },
+    {
+      "id": "parttime-30h-without-kjernetid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s2-PartTime"
+      ],
+      "derivation": [
+        "30h without kjernetid (800k income): 1,200*30/41 = 878.0487 -> 878 NOK/mo (9,658 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "800000",
+        "childCount": "1",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "30",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": false,
+        "child1TuitionMonthlyNok": "878",
+        "totalAnnualNok": "9658"
+      }
+    },
+    {
+      "id": "parttime-15h-with-kjernetid-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3c-Under20h"
+      ],
+      "derivation": [
+        "15h <= 20h with kjernetid -> 0 NOK tuition; meal fee 200 NOK/mo still billed (2,200 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "400000",
+        "childCount": "1",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "15",
+        "mealFeeMonthlyNok": "200"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "0",
+        "mealMonthlyNok": "200",
+        "totalMonthlyNok": "200",
+        "totalAnnualNok": "2200"
+      }
+    },
+    {
+      "id": "cap6pct-zone14-exact-220000-not-binding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-220k"
+      ],
+      "derivation": [
+        "220,000 * 6% / 11 = 1,200.00 exactly == makspris -> incomeCapBinding=false, tuition=1,200 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "220000",
+        "childCount": "1",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": false,
+        "child1TuitionMonthlyNok": "1200",
+        "totalAnnualNok": "13200"
+      }
+    },
+    {
+      "id": "cap6pct-zone14-219999-binding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-220k"
+      ],
+      "derivation": [
+        "219,999 * 3 / 550 = 1,199.9945 < 1,200 -> incomeCapBinding=true, rounds HALF_UP to 1,200 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "219999",
+        "childCount": "1",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1TuitionMonthlyNok": "1200",
+        "totalAnnualNok": "13200"
+      }
+    },
+    {
+      "id": "cap6pct-zone14-200000-binding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b"
+      ],
+      "derivation": [
+        "200,000 * 6% / 11 = 1,090.909 -> 1,091 NOK/mo (12,001 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "200000",
+        "childCount": "1",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1TuitionMonthlyNok": "1091",
+        "totalAnnualNok": "12001"
+      }
+    },
+    {
+      "id": "cap6pct-zone56-128333-binding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-Zone56"
+      ],
+      "derivation": [
+        "128,333 * 3 = 384,999 < 385,000 (700*550) -> incomeCapBinding=true, rounds HALF_UP to 700 NOK/mo."
+      ],
+      "input": {
+        "municipalityZone": "zone_5_6",
+        "householdIncomeNok": "128333",
+        "childCount": "1",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1TuitionMonthlyNok": "700"
+      }
+    },
+    {
+      "id": "cap6pct-zone56-100000-binding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-Zone56"
+      ],
+      "derivation": [
+        "100,000 * 6% / 11 = 545.4545 -> 545 NOK/mo (5,995 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_5_6",
+        "householdIncomeNok": "100000",
+        "childCount": "1",
+        "child1BirthYear": "2025",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1TuitionMonthlyNok": "545",
+        "totalAnnualNok": "5995"
+      }
+    },
+    {
+      "id": "zone56-kjernetid-500k-41h",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s1-s3c-Zone56"
+      ],
+      "derivation": [
+        "Zone 5-6 (700) + kjernetid (21/41): 14,700 / 41 = 358.5365 -> 359 NOK/mo (3,949 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_5_6",
+        "householdIncomeNok": "500000",
+        "childCount": "1",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "359",
+        "totalAnnualNok": "3949"
+      }
+    },
+    {
+      "id": "zone56-2children-both-kjernetid-500k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3a-s3c-Zone56"
+      ],
+      "derivation": [
+        "Child 1 = round(700*21/41) = 359; Child 2 = round(700*21*7/410) = 251; tuition 610 + meal 600 = 1,210 NOK/mo (13,310 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_5_6",
+        "householdIncomeNok": "500000",
+        "childCount": "2",
+        "child1BirthYear": "2021",
+        "child2BirthYear": "2023",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "300"
+      },
+      "expected": {
+        "child1TuitionMonthlyNok": "359",
+        "child2TuitionMonthlyNok": "251",
+        "tuitionMonthlyNok": "610",
+        "mealMonthlyNok": "600",
+        "totalMonthlyNok": "1210",
+        "totalAnnualNok": "13310"
+      }
+    },
+    {
+      "id": "zero-income-zero-tuition",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s3b-Zero"
+      ],
+      "derivation": [
+        "0 NOK household income -> 0 NOK tuition; meal 350*2 = 700 NOK/mo (7,700 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "0",
+        "childCount": "2",
+        "child1BirthYear": "2023",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "41",
+        "mealFeeMonthlyNok": "350"
+      },
+      "expected": {
+        "incomeCapBinding": true,
+        "child1TuitionMonthlyNok": "0",
+        "child2TuitionMonthlyNok": "0",
+        "tuitionMonthlyNok": "0",
+        "mealMonthlyNok": "700",
+        "totalMonthlyNok": "700",
+        "totalAnnualNok": "7700"
+      }
+    },
+    {
+      "id": "fulltime-45h-with-kjernetid",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-barnehage-2026-p2",
+      "evaluationDate": "2026-09-01",
+      "sourceRefs": [
+        "FOR-2005-12-16-1478-s1-s3c-45h"
+      ],
+      "derivation": [
+        "45h full-time place (placeFee = 1,200) + kjernetid (25/45): 1,200*25/45 = 666.666 -> 667 NOK/mo (7,337 NOK/yr)."
+      ],
+      "input": {
+        "municipalityZone": "zone_1_4",
+        "householdIncomeNok": "500000",
+        "childCount": "1",
+        "child1BirthYear": "2022",
+        "child2BirthYear": "2025",
+        "hoursPerWeek": "45",
+        "mealFeeMonthlyNok": "0"
+      },
+      "expected": {
+        "child1QualifiesKjernetid": true,
+        "child1TuitionMonthlyNok": "667",
+        "totalAnnualNok": "7337"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ",",
+      "group": " ",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "650 000",
+        null
+      ],
+      "extra": [
+        [
+          "650000",
+          650000
+        ],
+        [
+          "692465",
+          692465
+        ],
+        [
+          "650 000",
+          null
+        ],
+        [
+          "650,50",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ],
+      "basis": "NO-BHG-AMOUNT-001: Exact integer NOK (moneyDigits=0), rejecting decimals, negative values, and thousands separators"
+    },
+    "fields": {
+      "householdIncomeField": {
+        "field": "householdIncomeNok",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "650000",
+          10615
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "100000001",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "650000.5",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-INC: Household taxable income accepts 0..100000000 NOK and retracts on invalid"
+      },
+      "childCountField": {
+        "field": "childCount",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "2",
+          23705
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-CH: Sibling count accepts integer 1..5 and retracts on invalid"
+      },
+      "child1BirthYearField": {
+        "field": "child1BirthYear",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "2023",
+          10615
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2018",
+            null
+          ],
+          [
+            "2027",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-Y1: Child 1 birth year accepts integer 2019..2026 and retracts on invalid"
+      },
+      "child2BirthYearField": {
+        "field": "child2BirthYear",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "2025",
+          10615
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2018",
+            null
+          ],
+          [
+            "2027",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-Y2: Child 2 birth year accepts integer 2019..2026 and retracts on invalid"
+      },
+      "hoursPerWeekField": {
+        "field": "hoursPerWeek",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "41",
+          10615
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "51",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "20.5",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-HRS: Weekly contracted hours accepts integer 1..50 and retracts on invalid"
+      },
+      "mealFeeField": {
+        "field": "mealFeeMonthlyNok",
+        "outputId": "totalAnnualNok",
+        "evaluationDate": "2026-09-01",
+        "valid": [
+          "350",
+          10615
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "5001",
+            null
+          ],
+          [
+            "350.5",
+            null
+          ]
+        ],
+        "basis": "NO-BHG-FIELD-MEAL: Monthly meal fee (kostpenger) accepts 0..5000 NOK and retracts on invalid"
+      }
+    },
+    "boundaries": {
+      "kjernetidP1Threshold": {
+        "field": "householdIncomeNok",
+        "outputId": "child1TuitionMonthlyNok",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdIncomeNok": "669049",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          615
+        ],
+        "at": [
+          {
+            "householdIncomeNok": "669050",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "after": [
+          {
+            "householdIncomeNok": "669051",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "basis": "NO-BHG-BOUNDARY-P1-669050: Barnehageåret 2025/2026 gratis kjernetid strict < 669,050 NOK"
+      },
+      "kjernetidP2Threshold": {
+        "field": "householdIncomeNok",
+        "outputId": "child1TuitionMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "householdIncomeNok": "692464",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          615
+        ],
+        "at": [
+          {
+            "householdIncomeNok": "692465",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "after": [
+          {
+            "householdIncomeNok": "692466",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "basis": "NO-BHG-BOUNDARY-P2-692465: Barnehageåret 2026/2027 gratis kjernetid strict < 692,465 NOK"
+      },
+      "cap6PctZone14Crossover": {
+        "field": "householdIncomeNok",
+        "outputId": "child1TuitionMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "householdIncomeNok": "200000",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1091
+        ],
+        "at": [
+          {
+            "householdIncomeNok": "220000",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "after": [
+          {
+            "householdIncomeNok": "250000",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "basis": "NO-BHG-BOUNDARY-6PCT-Z14: 6% household income cap crossover at 220,000 NOK for Zone 1-4 (1,200 NOK/mo)"
+      },
+      "cap6PctZone56Crossover": {
+        "field": "householdIncomeNok",
+        "outputId": "child1TuitionMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "municipalityZone": "zone_5_6",
+            "householdIncomeNok": "100000",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          545
+        ],
+        "at": [
+          {
+            "municipalityZone": "zone_5_6",
+            "householdIncomeNok": "128334",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          700
+        ],
+        "after": [
+          {
+            "municipalityZone": "zone_5_6",
+            "householdIncomeNok": "200000",
+            "child1BirthYear": "2025",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          700
+        ],
+        "basis": "NO-BHG-BOUNDARY-6PCT-Z56: 6% household income cap crossover at 128,333 NOK for Zone 5-6 (700 NOK/mo)"
+      },
+      "dec2024CohortDateSwitch": {
+        "field": "child1BirthYear",
+        "outputId": "child1TuitionMonthlyNok",
+        "before": [
+          {
+            "evaluationDate": "2026-07-31",
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2024",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-08-01",
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2024",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          615
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-09-01",
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2024",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          615
+        ],
+        "basis": "NO-BHG-BOUNDARY-COHORT-2024: Child born Dec 2024 becomes cohort-eligible for gratis kjernetid on 2026-08-01"
+      },
+      "hoursKjernetid20hBoundary": {
+        "field": "hoursPerWeek",
+        "outputId": "child1TuitionMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "20",
+            "mealFeeMonthlyNok": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "30",
+            "mealFeeMonthlyNok": "0"
+          },
+          293
+        ],
+        "after": [
+          {
+            "householdIncomeNok": "500000",
+            "child1BirthYear": "2023",
+            "hoursPerWeek": "41",
+            "mealFeeMonthlyNok": "0"
+          },
+          615
+        ],
+        "basis": "NO-BHG-BOUNDARY-20H-30H-41H: Linear pro-rata scaling 0 (20h) -> 293 (30h) -> 615 (41h)"
+      },
+      "siblingCountDiscountSteps": {
+        "field": "childCount",
+        "outputId": "tuitionMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "householdIncomeNok": "900000",
+            "childCount": "1",
+            "mealFeeMonthlyNok": "0"
+          },
+          1200
+        ],
+        "at": [
+          {
+            "householdIncomeNok": "900000",
+            "childCount": "2",
+            "mealFeeMonthlyNok": "0"
+          },
+          2040
+        ],
+        "after": [
+          {
+            "householdIncomeNok": "900000",
+            "childCount": "3",
+            "mealFeeMonthlyNok": "0"
+          },
+          2040
+        ],
+        "basis": "NO-BHG-BOUNDARY-SIBLING: 1st child 100% (1,200), 2nd child 70% (+840=2,040), 3rd+ child 0% (+0=2,040)"
+      },
+      "municipalityZoneTiers": {
+        "field": "municipalityZone",
+        "outputId": "zoneMaksprisMonthlyNok",
+        "evaluationDate": "2026-09-01",
+        "before": [
+          {
+            "municipalityZone": "zone_1_4"
+          },
+          1200
+        ],
+        "at": [
+          {
+            "municipalityZone": "zone_5_6"
+          },
+          700
+        ],
+        "after": [
+          {
+            "municipalityZone": "tiltakssonen"
+          },
+          0
+        ],
+        "basis": "NO-BHG-BOUNDARY-ZONE: Zone 1-4 (1,200), Zone 5-6 (700), Tiltakssonen (0)"
+      }
+    }
+  }
+}

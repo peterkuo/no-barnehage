@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="nb" data-region="NO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Norge 2026 barnehage makspris og moderasjonskalkulator: 1 200 / 700 / 0 kr makspris, 6 %-regelen, gratis kjernetid 20 timer/uke (669 050 / 692 465 kr), søskenmoderasjon (30 % / 100 %) og kostpenger 100 % frakoblet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barnehage Makspris &amp; Moderasjon (2026) — Norge">
+  <meta property="og:description" content="100 % lokal kalkulator for foreldrebetaling i barnehage i Norge (2026): makspris 1 200 / 700 / 0 kr, 6 %-inntektstak, 20 timer gratis kjernetid etter fødselsår og søskenmoderasjon.">
+  <title>Barnehage Makspris &amp; Moderasjon (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NO">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+          <strong id="appTitle" data-text="appTitle">Barnehage Makspris &amp; Moderasjon</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">NO · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Angre" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Gjør om" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hjelp og innstillinger" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Norge 2026 foreldrebetaling i barnehage (makspris 1 200 / 700 / 0 kr, 6 %-regelen, gratis kjernetid 669 050 / 692 465 kr, søskenmoderasjon). Sjekk eventuelle endringer fra 1. august 2027 på udir.no.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Lagrede innstillinger hadde et ukjent format. Kjører med trygge standardverdier.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Tilbakestill lagrede data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Uventet feil. Tilbakestill feltene eller last siden på nytt.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Nullstill</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Total foreldrebetaling per måned (11 mnd/år)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Gratis kjernetid (20 t/uke) aktiv</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">965 kr/mnd</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">10 615 kr/år (11 mnd) · Plass 615 kr + kost 350 kr/mnd</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barUndiscountedLabel">Full makspris</span>
+            <div class="bar-track"><span id="barUndiscountedFill" class="bar-fill" style="width:100%"></span></div>
+            <strong id="barUndiscountedVal" class="bar-val num" dir="ltr">1 200 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDiscountLabel">Moderasjoner</span>
+            <div class="bar-track"><span id="barDiscountFill" class="bar-fill is-winner" style="width:48.8%"></span></div>
+            <strong id="barDiscountVal" class="bar-val num accent-text" dir="ltr">−585 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTuitionLabel">Netto plasspris</span>
+            <div class="bar-track"><span id="barTuitionFill" class="bar-fill is-net" style="width:51.2%"></span></div>
+            <strong id="barTuitionVal" class="bar-val num" dir="ltr">615 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMealLabel">Kostpenger</span>
+            <div class="bar-track"><span id="barMealFill" class="bar-fill" style="width:29.2%"></span></div>
+            <strong id="barMealVal" class="bar-val num" dir="ltr">350 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTuitionLabel">Foreldrebetaling (plass)</span>
+            <strong id="tuitionMonthlyOut" class="num" dir="ltr">615 kr</strong>
+            <small id="tuitionMonthlySub" class="cell-sub num" dir="ltr">Makspris sone: 1 200 kr/mnd · 41 t/uke</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualLabel">Årlig totalkostnad (11 mnd)</span>
+            <strong id="annualTotalOut" class="num" dir="ltr">10 615 kr</strong>
+            <small id="annualTotalSub" class="cell-sub num" dir="ltr">Plass 6 765 kr + kost 3 850 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMealLabel">Kostpenger (ekskl. tak)</span>
+            <strong id="mealMonthlyOut" class="num" dir="ltr">350 kr</strong>
+            <small id="mealMonthlySub" class="cell-sub num" dir="ltr">1 barn × 350 kr/mnd (utenfor tak)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSavingsLabel">Samlet reduksjon (11 mnd)</span>
+            <strong id="savingsAnnualOut" class="num accent-text" dir="ltr">6 435 kr</strong>
+            <small id="savingsAnnualSub" class="cell-sub num" dir="ltr">Sparer 585 kr/mnd mot full sonemakspris</small>
+          </div>
+        </div>
+
+        <div class="child-strip">
+          <div class="foot-cell">
+            <span class="muted" data-text="child1Label">Barn 1 (100 %)</span>
+            <strong id="child1Out" class="num" dir="ltr">615 kr</strong>
+            <small id="child1Sub" class="cell-sub" dir="ltr">20 t gratis</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="child2Label">Barn 2 (70 % · −30 %)</span>
+            <strong id="child2Out" class="num" dir="ltr">0 kr</strong>
+            <small id="child2Sub" class="cell-sub" dir="ltr">Ikke i bruk (1 barn)</small>
+          </div>
+        </div>
+
+        <div id="insightBanner" class="insight-banner" role="status">
+          Gratis kjernetid (20 t/uke) gjelder (inntekt under 692 465 kr, født ≤ 2024). Ved ≤ 20 t/uke er plassen 0 kr; over 20 t estimeres lineært.
+        </div>
+      </section>
+
+      <section class="card controls-card">
+        <div class="input-head">
+          <h2 data-text="inputHeading">Husholdning, kommune og barn</h2>
+          <div class="preset-grid-4" role="group" aria-label="Eksempler">
+            <button id="presetStandardBtn" type="button" class="preset-chip" aria-pressed="false" data-text="presetStandardBtn">Standard 1 barn</button>
+            <button id="presetRural2Btn" type="button" class="preset-chip" aria-pressed="false" data-text="presetRural2Btn">Sone 5–6 · 2 barn</button>
+            <button id="presetLowIncomeBtn" type="button" class="preset-chip" aria-pressed="false" data-text="presetLowIncomeBtn">6 % + kjernetid</button>
+            <button id="presetTiltakBtn" type="button" class="preset-chip" aria-pressed="false" data-text="presetTiltakBtn">Finnmark / Nord-Troms</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="periodLabel">Barnehageår (2026)</span>
+          <div class="seg-grid-2" role="group">
+            <button id="periodP2Btn" type="button" class="seg-btn" aria-pressed="true" data-text="periodP2Btn">Aug–des 2026 (692 465 kr)</button>
+            <button id="periodP1Btn" type="button" class="seg-btn" aria-pressed="false" data-text="periodP1Btn">Jan–jul 2026 (669 050 kr)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="zoneLabel">Kommunetype (SSB sentralitetssone)</span>
+          <div class="seg-grid-3" role="group">
+            <button id="zone14Btn" type="button" class="seg-btn" aria-pressed="true" data-text="zone14Btn">Sone 1–4 (1 200 kr)</button>
+            <button id="zone56Btn" type="button" class="seg-btn" aria-pressed="false" data-text="zone56Btn">Sone 5–6 (700 kr)</button>
+            <button id="zoneTiltakBtn" type="button" class="seg-btn" aria-pressed="false" data-text="zoneTiltakBtn">Tiltakssonen (0 kr)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="incomeInput" class="label" data-text="incomeLabel">Husholdningens brutto årsinntekt (kr)</label>
+            <button id="set692kBtn" type="button" class="mini-seg-btn" data-text="set692kBtn">Sett 692 464</button>
+          </div>
+          <div class="stepper">
+            <button id="incomeDown" type="button" aria-label="-25 000 kr">−25k</button>
+            <input size="1" id="incomeInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100000000" value="650000" dir="ltr">
+            <button id="incomeUp" type="button" aria-label="+25 000 kr">+25k</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="childCountInput" class="label" data-text="childCountLabel">Antall søsken i barnehage (1–5)</label>
+            <div class="stepper">
+              <button id="childDown" type="button" aria-label="-1 barn">−1</button>
+              <input size="1" id="childCountInput" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="5" value="1" dir="ltr">
+              <button id="childUp" type="button" aria-label="+1 barn">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hoursPerWeekInput" class="label" data-text="hoursPerWeekLabel">Avtalt oppholdstid (timer/uke)</label>
+            <div class="stepper">
+              <button id="hoursDown" type="button" aria-label="-5 timer">−5</button>
+              <input size="1" id="hoursPerWeekInput" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="50" value="41" dir="ltr">
+              <button id="hoursUp" type="button" aria-label="+5 timer">+5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <label for="child1BirthYearInput" class="label" data-text="child1BirthYearLabel">Fødselsår barn 1 (2019–2026)</label>
+            <div class="stepper">
+              <button id="y1Down" type="button" aria-label="-1 år">−1</button>
+              <input size="1" id="child1BirthYearInput" type="text" inputmode="numeric" autocomplete="off" data-min="2019" data-max="2026" value="2023" dir="ltr">
+              <button id="y1Up" type="button" aria-label="+1 år">+1</button>
+            </div>
+          </div>
+
+          <div id="child2BirthYearField" class="field is-muted">
+            <label for="child2BirthYearInput" class="label" data-text="child2BirthYearLabel">Fødselsår barn 2 (2019–2026)</label>
+            <div class="stepper">
+              <button id="y2Down" type="button" aria-label="-1 år" disabled>−1</button>
+              <input size="1" id="child2BirthYearInput" type="text" inputmode="numeric" autocomplete="off" data-min="2019" data-max="2026" value="2025" dir="ltr" disabled>
+              <button id="y2Up" type="button" aria-label="+1 år" disabled>+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mealFeeInput" class="label" data-text="mealFeeLabel">Kostpenger per barn (kr/mnd)</label>
+          <div class="stepper">
+            <button id="mealDown" type="button" aria-label="-50 kr">−50</button>
+            <input size="1" id="mealFeeInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="5000" value="350" dir="ltr">
+            <button id="mealUp" type="button" aria-label="+50 kr">+50</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Eksakt heltall NOK (BigInt HALF_UP) · Makspris 1 200 / 700 / 0 kr · 6 %-tak før søskenmoderasjon (30 % / 100 %) · 20 t gratis kjernetid etter fødselsår</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Aktiv regel:</span>
+          <code id="traceRuleVal">no-barnehage-2026-p2</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Inkluder mine tall i # -lenken ved deling</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Del</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Kopier</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Skriv ut</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Nullstill</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Merk og kopier sammendraget for barnehagebetaling:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Lukk</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Lokalt estimat etter Forskrift om foreldrebetaling i barnehager (2026). 11 betalingsterminer og lineær deltidsberegning er standard antakelser. Søk reduksjon hos kommunen.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Hjelp og innstillinger</h2>
+      <button id="close" aria-label="Lukk">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Språk</label>
+      <select id="language" aria-label="Språk"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Del applenke</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Nasjonale satser og regler for 2026</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Gratis kjernetid (20 t/uke), fødselsår og kostpenger</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Personvern og lokal beregning</h3>
+      <p data-text="disclaimerBody"></p>
+      <button id="clearSavedBtn" type="button" class="btn-ghost" data-text="clearSavedBtn">Slett lagrede tall</button>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Se etter oppdatering og installer</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="no-barnehage.html">
+      <span data-text="download">Last ned frakoblet HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Versjonshistorikk</summary>
+      <div class="current-version"><span data-text="pastCurrent">Aktiv versjon</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Vis alle versjoner</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Flere apper fra TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=no-barnehage&amp;lang=nb" target="_blank" rel="noopener noreferrer" data-text="feedback">Meld feil / forslag / ønske</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Angre</button>
+  </div>
+</body>
+</html>

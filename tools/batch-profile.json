@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NO-BHG-AMOUNT-001: Exact integer NOK (moneyDigits=0), rejecting decimals, negative values, and thousands separators",
+      "regional": true
+    },
+    "householdIncomeField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-INC: Household taxable income accepts 0..100000000 NOK and retracts on invalid",
+      "regional": true
+    },
+    "childCountField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-CH: Sibling count accepts integer 1..5 and retracts on invalid",
+      "regional": true
+    },
+    "child1BirthYearField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-Y1: Child 1 birth year accepts integer 2019..2026 and retracts on invalid",
+      "regional": true
+    },
+    "child2BirthYearField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-Y2: Child 2 birth year accepts integer 2019..2026 and retracts on invalid",
+      "regional": true
+    },
+    "hoursPerWeekField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-HRS: Weekly contracted hours accepts integer 1..50 and retracts on invalid",
+      "regional": true
+    },
+    "mealFeeField": {
+      "kind": "field",
+      "basis": "NO-BHG-FIELD-MEAL: Monthly meal fee (kostpenger) accepts 0..5000 NOK and retracts on invalid",
+      "regional": true
+    },
+    "kjernetidP1Threshold": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-P1-669050: Barnehageåret 2025/2026 gratis kjernetid strict < 669,050 NOK",
+      "regional": true
+    },
+    "kjernetidP2Threshold": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-P2-692465: Barnehageåret 2026/2027 gratis kjernetid strict < 692,465 NOK",
+      "regional": true
+    },
+    "cap6PctZone14Crossover": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-6PCT-Z14: 6% household income cap crossover at 220,000 NOK for Zone 1-4 (1,200 NOK/mo)",
+      "regional": true
+    },
+    "cap6PctZone56Crossover": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-6PCT-Z56: 6% household income cap crossover at 128,333 NOK for Zone 5-6 (700 NOK/mo)",
+      "regional": true
+    },
+    "dec2024CohortDateSwitch": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-COHORT-2024: Child born Dec 2024 becomes cohort-eligible for gratis kjernetid on 2026-08-01",
+      "regional": true
+    },
+    "hoursKjernetid20hBoundary": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-20H-30H-41H: Linear pro-rata scaling 0 (20h) -> 293 (30h) -> 615 (41h)",
+      "regional": true
+    },
+    "siblingCountDiscountSteps": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-SIBLING: 1st child 100% (1,200), 2nd child 70% (+840=2,040), 3rd+ child 0% (+0=2,040)",
+      "regional": true
+    },
+    "municipalityZoneTiers": {
+      "kind": "boundary",
+      "basis": "NO-BHG-BOUNDARY-ZONE: Zone 1-4 (1,200), Zone 5-6 (700), Tiltakssonen (0)",
+      "regional": true
+    }
+  }
+}
